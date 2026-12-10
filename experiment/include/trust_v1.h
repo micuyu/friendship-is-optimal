@@ -1,5 +1,3 @@
-
-
 #ifndef TRUST_V1_H
 #define TRUST_V1_H
 

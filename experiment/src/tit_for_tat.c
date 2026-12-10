@@ -1,5 +1,3 @@
-
-
 #include "tit_for_tat.h"
 
 void tit_for_tat_init(TitForTatState *state) {

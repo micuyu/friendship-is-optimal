@@ -1,5 +1,3 @@
-
-
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
@@ -20,7 +18,7 @@ static const char *strategy_names[STRATEGY_COUNT] = {
     "Always Defect"
 };
 
-// Создание игрока
+// создание игрока
 static Player create_player(StrategyType type) {
     Player player;
     player.type = type;
@@ -48,7 +46,7 @@ static Player create_player(StrategyType type) {
     return player;
 }
 
-// Выбор действия
+// выбор действия
 static Action make_move(Player *player) {
     switch (player->type) {
         case TRUST_V1:
@@ -64,7 +62,7 @@ static Action make_move(Player *player) {
     }
 }
 
-// Обновление состояния игрока
+// обновление состояния игрока
 static void update_player(Player *player, Action opponent_action) {
     switch (player->type) {
         case TRUST_V1:
@@ -84,7 +82,7 @@ static void update_player(Player *player, Action opponent_action) {
     }
 }
 
-// Начисление очков
+// начисление очков
 static void calculate_score(Action a, Action b,
                             int *score_a, int *score_b) {
     if (a == COOPERATE && b == COOPERATE) {
@@ -100,7 +98,7 @@ static void calculate_score(Action a, Action b,
     }
 }
 
-// Результаты одной пары стратегий
+// результаты одной пары стратегий
 typedef struct {
     double score_a_sum;
     double score_b_sum;
@@ -111,7 +109,7 @@ typedef struct {
     unsigned long long draws;
 } PairResults;
 
-// Проведение серии игр
+// проведение серии игр
 static PairResults run_pair(StrategyType type_a, StrategyType type_b,
                             int repetitions, int rounds) {
     PairResults result = {0};
@@ -165,7 +163,7 @@ int main(int argc, char *argv[]) {
         return 1;
     }
 
-    // Количество повторений
+    // количество повторений
     if (argc > 1) {
         char *end = NULL;
         long value = strtol(argv[1], &end, 10);
@@ -179,7 +177,7 @@ int main(int argc, char *argv[]) {
         repetitions = (int)value;
     }
 
-    // Количество раундов
+    // количество раундов
     if (argc > 2) {
         char *end = NULL;
         long value = strtol(argv[2], &end, 10);
@@ -193,7 +191,7 @@ int main(int argc, char *argv[]) {
         rounds = (int)value;
     }
 
-    // Seed генератора случайных чисел
+    // seed
     if (argc > 3) {
         char *end = NULL;
         unsigned long value = strtoul(argv[3], &end, 10);
@@ -209,7 +207,7 @@ int main(int argc, char *argv[]) {
 
     srand(seed);
 
-    // Формирование имени файла
+    // формирование имени файла результата
     char results_file[256];
 
     if (argc > 4) {
@@ -240,7 +238,6 @@ int main(int argc, char *argv[]) {
     printf("Ordered matchups:        %d\n\n",
            STRATEGY_COUNT * STRATEGY_COUNT);
 
-    // Открытие CSV-файла
     FILE *csv = fopen(results_file, "w");
 
     if (csv == NULL) {
@@ -259,7 +256,7 @@ int main(int argc, char *argv[]) {
 
     printf("-----------------+------------------+------------+------------+------------+------------\n");
 
-    // Турнир всех стратегий друг против друга
+    // турнир всех стратегий друг против друга
     for (int i = 0; i < STRATEGY_COUNT; i++) {
         for (int j = 0; j < STRATEGY_COUNT; j++) {
             PairResults r = run_pair((StrategyType)i,

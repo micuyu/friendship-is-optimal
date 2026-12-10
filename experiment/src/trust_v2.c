@@ -1,5 +1,3 @@
-
-
 #include <stdlib.h>
 #include "trust_v2.h"
 
