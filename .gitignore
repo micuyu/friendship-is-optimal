@@ -1,0 +1,15 @@
+# LaTeX
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+
+# Compiled C program
+experiment/tournament
+
+# Generated experiment results
+experiment/results/*.csv
+
+# Keep results directory
+!experiment/results/.gitkeep
