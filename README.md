@@ -5,7 +5,7 @@ based on the Iterated Prisoner's Dilemma.
 
 ## Article
 
-[Read the article (PDF)](main.pdf)
+[Read the article (PDF)](article/main.pdf)
 
 ## Project structure
 
